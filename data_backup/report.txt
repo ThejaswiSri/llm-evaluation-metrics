@@ -1,0 +1,132 @@
+
+===== TIER: weak (openai/gpt-oss-20b) =====
+
+Mean score change vs original (paraphrase should be ~0; errors/removal should be negative):
+               bleu  bertscore  judge_cohere  judge_gemini
+paraphrase   -2.455     -0.006         0.100         0.283
+humanized    -1.469     -0.001         0.008         0.175
+minor_error  -0.192     -0.001        -0.600        -0.533
+info_removal  0.107      0.000        -0.267        -0.075
+major_error  -0.025     -0.004        -2.075        -2.183
+
+RQ1 judge=cohere: accuracy=0.740
+verdict_cohere  correct  incorrect
+version                           
+humanized            24          6
+major_error           4         26
+minor_error          18         12
+original             24          6
+paraphrase           25          5
+  subtle-error detection rate=0.400  false acceptance rate=0.600
+
+RQ1 judge=gemini: accuracy=0.720
+verdict_gemini  correct  incorrect
+version                           
+humanized            21          9
+major_error           1         29
+minor_error          15         15
+original             20         10
+paraphrase           23          7
+  subtle-error detection rate=0.500  false acceptance rate=0.500
+
+RQ2: similarity of minor_error answers to the correct answer: BLEU mean=85.7, BERTScore mean=0.982
+  Spearman(similarity, judge_cohere) on minor_error: r=0.481, p=0.007, n=30
+  Spearman(similarity, judge_gemini) on minor_error: r=0.298, p=0.109, n=30
+
+Spearman between methods (all versions pooled):
+               bleu  bertscore  judge_cohere  judge_gemini
+bleu          1.000      0.752        -0.044         0.178
+bertscore     0.752      1.000        -0.073         0.201
+judge_cohere -0.044     -0.073         1.000         0.772
+judge_gemini  0.178      0.201         0.772         1.000
+
+Judge-to-judge quadratic weighted kappa:
+  judge_cohere vs judge_gemini: 0.736 (n=180)
+
+===== TIER: medium (qwen/qwen3.8-27b) =====
+
+Mean score change vs original (paraphrase should be ~0; errors/removal should be negative):
+               bleu  bertscore  judge_cohere  judge_gemini
+paraphrase   -3.030     -0.011         0.067        -0.083
+humanized    -1.423     -0.008        -0.008        -0.108
+minor_error  -0.515     -0.006        -0.875        -0.708
+info_removal -0.646     -0.006        -0.425        -0.325
+major_error  -0.847     -0.012        -2.750        -2.550
+
+RQ1 judge=cohere: accuracy=0.800
+verdict_cohere  correct  incorrect
+version                           
+humanized            26          4
+major_error           2         28
+minor_error          16         14
+original             26          4
+paraphrase           26          4
+  subtle-error detection rate=0.467  false acceptance rate=0.533
+
+RQ1 judge=gemini: accuracy=0.740
+verdict_gemini  correct  incorrect
+version                           
+humanized            23          7
+major_error           1         29
+minor_error          16         14
+original             23          7
+paraphrase           22          8
+  subtle-error detection rate=0.467  false acceptance rate=0.533
+
+RQ2: similarity of minor_error answers to the correct answer: BLEU mean=74.5, BERTScore mean=0.961
+  Spearman(similarity, judge_cohere) on minor_error: r=0.273, p=0.144, n=30
+  Spearman(similarity, judge_gemini) on minor_error: r=0.213, p=0.257, n=30
+
+Spearman between methods (all versions pooled):
+               bleu  bertscore  judge_cohere  judge_gemini
+bleu          1.000      0.738         0.111         0.213
+bertscore     0.738      1.000         0.083         0.119
+judge_cohere  0.111      0.083         1.000         0.810
+judge_gemini  0.213      0.119         0.810         1.000
+
+Judge-to-judge quadratic weighted kappa:
+  judge_cohere vs judge_gemini: 0.791 (n=180)
+
+===== TIER: strong (openai/gpt-oss-120b) =====
+
+Mean score change vs original (paraphrase should be ~0; errors/removal should be negative):
+               bleu  bertscore  judge_cohere  judge_gemini
+paraphrase   -2.071     -0.003        -0.025         0.150
+humanized    -1.103      0.002        -0.125         0.000
+minor_error  -0.450     -0.003        -0.867        -0.583
+info_removal -1.180     -0.003        -0.400        -0.325
+major_error  -1.005     -0.005        -2.617        -2.417
+
+RQ1 judge=cohere: accuracy=0.787
+verdict_cohere  correct  incorrect
+version                           
+humanized            28          2
+major_error           6         24
+minor_error          20         10
+original             28          2
+paraphrase           28          2
+  subtle-error detection rate=0.333  false acceptance rate=0.667
+
+RQ1 judge=gemini: accuracy=0.767
+verdict_gemini  correct  incorrect
+version                           
+humanized            25          5
+major_error           3         27
+minor_error          18         12
+original             25          5
+paraphrase           26          4
+  subtle-error detection rate=0.400  false acceptance rate=0.600
+
+RQ2: similarity of minor_error answers to the correct answer: BLEU mean=85.6, BERTScore mean=0.983
+  Spearman(similarity, judge_cohere) on minor_error: r=0.546, p=0.002, n=30
+  Spearman(similarity, judge_gemini) on minor_error: r=0.513, p=0.004, n=30
+
+Spearman between methods (all versions pooled):
+               bleu  bertscore  judge_cohere  judge_gemini
+bleu          1.000      0.617        -0.096         0.136
+bertscore     0.617      1.000         0.052         0.127
+judge_cohere -0.096      0.052         1.000         0.739
+judge_gemini  0.136      0.127         0.739         1.000
+
+Judge-to-judge quadratic weighted kappa:
+  judge_cohere vs judge_gemini: 0.770 (n=180)
